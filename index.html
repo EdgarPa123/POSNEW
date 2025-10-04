@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>POS</title>
+  <link rel="stylesheet" href="css/styles.css">
+    <!-- JS: primero productos, luego app -->
+  <script src="js/functions.js"></script>
+  <script src="js/app.js"></script>
+</head>
+<body>
+
+    <!-- Logos -->
+    <img src="img/logo.png" class="Logo" alt="Logo izquierda">
+    <img src="img/logo1.jpg" class="logo1" alt="Logo derecha">
+
+    <!-- Cabecera -->
+    <header class="cabecera">
+        <div>
+        <h1 class="titulo">Don baratón</h1>
+        <h2 class="subtitulo">No es bueno pero es baratón</h2>
+        </div>
+    </header>
+
+    <!-- Detalles / Carrito -->
+    <div class="detalles">
+        <table id="tabla1">
+        <thead>
+            <tr>
+            <th>Cantidad</th>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Total</th>
+            </tr>
+        </thead>
+        <tbody id="carrito"><!-- filas dinámicas --></tbody>
+        </table>
+    </div>
+
+    <!-- Entrada de código o nombre -->
+    <input type="text" id="inputCodigo" class="codigo"
+            placeholder="Código o Producto" autofocus>
+
+   <div class="barra-inferior">
+  <div class="botonera">
+    <!-- tus 7 botones -->
+    <button id="btn1" class="botones" title="Ayuda"></button>
+    <button id="btn2" class="botones" title="Hacer depósitos"></button>
+    <button id="btn3" class="botones" title="Retiro de efectivo"></button>
+    <button id="btn4" class="botones" title="Pagar servicios"></button>
+    <button id="btn5" class="botones" title="Recargar celular"></button>
+    <button id="btnClear"  class="botones" title="Borrar venta"></button>
+    <button id="btnCerrar" class="botones" title="Cerrar venta"></button>
+  </div>
+  <div class="total"><h1 id="monto">$0.00</h1></div>
+</div>
+
+
+</body>
+</html>

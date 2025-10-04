@@ -1,0 +1,237 @@
+/* =========================
+   TEMA AZUL — VARIABLES
+   ========================= */
+:root{
+  --brand-50:  #f2f7fc;
+  --brand-100: #e6f0fa;
+  --brand-200: #cde1f4;
+  --brand-300: #a8cbee;
+  --brand-400: #7ab0e6;
+  --brand-500: #4d96de; /* apoyo */
+  --brand-600: #217abf; /* primario */
+  --brand-700: #185f95;
+  --brand-800: #134c77;
+  --brand-900: #0f3a5a;
+
+  --surface: #ffffff;
+  --border: #e5e7eb;
+  --muted:  #6b7280;
+  --text:   #0f172a;
+  --danger: #e11d48;
+  --shadow: 0 6px 16px rgba(3, 23, 51, .08);
+  --shadow-lg: 0 10px 28px rgba(3, 23, 51, .14);
+  --radius: 16px;
+}
+
+/* =========================
+   BASE / LAYOUT
+   ========================= */
+html, body{
+  height:100%;
+  background:
+    radial-gradient(1200px 600px at 10% -20%, var(--brand-50), transparent 60%),
+    radial-gradient(1200px 600px at 90% -10%, var(--brand-100), transparent 55%),
+    #f8fafc;
+  color: var(--text);
+}
+
+th, h1, h2, tbody, td, tr { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif; }
+
+/* =========================
+   CABECERA
+   ========================= */
+.cabecera{
+  background: linear-gradient(180deg, var(--brand-700), var(--brand-600));
+  color:#fff;
+  border-radius: var(--radius);
+  margin: 10px 6px 14px;
+  padding: 12px 10px;
+  box-shadow: var(--shadow);
+  display:flex; align-items:center; justify-content:center; text-align:center;
+}
+.titulo{ margin: 2px; font-weight:800; letter-spacing:.3px; }
+.subtitulo{ margin: 2px; opacity:.95; font-weight:600; }
+
+/* Logos */
+.Logo, .logo1{
+  width: 60px; height: 60px; object-fit: contain;
+  position: absolute; top: 10px;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.12));
+}
+.Logo{ left: 10px; }
+.logo1{ right: 10px; }
+
+/* =========================
+   TABLA / CARRITO
+   ========================= */
+.detalles{
+  font-size: 18px;
+  height: 60vh;
+  max-height: 60vh;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  margin: 6px;
+  background: var(--surface);
+  border-radius: clamp(10px, 1.8vw, 16px);
+  box-shadow: var(--shadow);
+}
+
+#tabla1{
+  width:100%;
+  border-collapse: collapse;
+  font-size: 18px;
+  
+}
+#tabla1 thead th{
+  position: sticky; top: 0; z-index: 1;
+  background: linear-gradient(180deg, var(--brand-100), var(--brand-50));
+  color: var(--brand-900);
+  border-bottom: 2px solid var(--brand-300);
+  padding: clamp(.4rem, .8vw, .65rem) clamp(.5rem, 1vw, .8rem);
+  font-weight: 800;
+}
+#tabla1 tbody td{
+  border-bottom: 1px solid var(--border);
+  padding: clamp(.35rem, .7vw, .55rem) clamp(.45rem, .9vw, .75rem);
+}
+#tabla1 tbody tr:nth-child(odd){
+  background: #fafafa;
+}
+#tabla1 tbody tr:hover{
+  background: #f1f5f9;
+}
+
+/* Scrollbar suave */
+.detalles::-webkit-scrollbar{ height:10px; width:10px; }
+.detalles::-webkit-scrollbar-thumb{
+  background: var(--brand-300);
+  border-radius: 999px;
+}
+.detalles::-webkit-scrollbar-track{ background: transparent; }
+
+/* =========================
+   INPUT DE CAPTURA
+   ========================= */
+.codigo{
+  font-size: clamp(18px, 2.2vw, 24px);
+  width: calc(100% - 12px);
+  margin: clamp(4px, .8vw, 8px) 6px;
+  padding: clamp(.35rem, .8vw, .55rem) clamp(.55rem, 1vw, .8rem);
+  border: 2px solid var(--brand-300);
+  border-radius: var(--radius);
+  outline: none;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.codigo:focus{
+  border-color: var(--brand-600);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-600) 20%, transparent);
+}
+
+/* =========================
+   BARRA INFERIOR (BOTONES + TOTAL)
+   ========================= */
+.barra-inferior{
+  display: grid;
+  grid-template-columns: minmax(0,1fr) clamp(280px, 28vw, 420px);
+  gap: clamp(8px, 1.2vw, 16px);
+  align-items: stretch;
+  margin: 10px 6px 16px;
+}
+
+/* Botonera: 7 botones iguales en una fila */
+.botonera{
+  display: grid;
+  grid-template-columns: repeat(7, minmax(110px, 1fr));
+  gap: clamp(6px, .9vw, 12px);
+}
+
+/* Tarjeta-botón con ícono */
+.botones{
+  height: clamp(96px, 14vh, 120px);
+  width: 100%;
+  background-size: clamp(40px, 6vh, 64px);
+  background-repeat: no-repeat;
+  background-position: center clamp(10px, 1.6vh, 18px);
+  cursor: pointer;
+  border-radius: clamp(12px, 2vw, 16px);
+  margin: 0;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  box-shadow: var(--shadow);
+  position: relative;
+
+  transition: transform .06s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+/* (Ocultamos texto duplicado: usamos el que está en la imagen) */
+.botones::after{ display:none; }
+
+/* Hover/Active/Focus */
+.botones:hover{ box-shadow: var(--shadow-lg); transform: translateY(-1px); }
+.botones:active{ transform: translateY(0); }
+.botones:focus-visible{
+  outline: none;
+  border-color: var(--brand-600);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-600) 18%, transparent), var(--shadow);
+}
+
+/* Íconos por id */
+#btn1{ background-image: url('../img/ayuda.png'); }
+#btn2{ background-image: url('../img/depositos.png'); }
+#btn3{ background-image: url('../img/efectivo.png'); }
+#btn4{ background-image: url('../img/pagarservicios.png'); }
+#btn5{ background-image: url('../img/recargar.png'); }
+#btnClear{ background-image: url('../img/eliminar.png'); }
+#btnCerrar{ background-image: url('../img/cerrar.png'); }
+
+/* Sutileza de alerta en Borrar */
+#btnClear:hover{ box-shadow: 0 10px 24px color-mix(in srgb, var(--danger) 22%, rgba(0,0,0,.08)); }
+
+/* Total a la derecha (no es botón) */
+.total{
+  display:flex; align-items:center; justify-content:center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 8px 14px;
+}
+.total h1{
+  margin: 0;
+  font-size: 52px;
+  font-weight: 900;
+  color: var(--brand-900);
+  font-size: clamp(28px, 4.2vw, 52px);
+
+}
+
+/* =========================
+   ESTADOS DE ENTRADA
+   ========================= */
+.no-encontrado {
+  animation: shake .3s linear 1;
+  border-color: var(--danger) !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--danger) 18%, transparent);
+}
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+  75% { transform: translateX(-3px); }
+  100% { transform: translateX(0); }
+}
+.cargando {
+  border-color: var(--brand-600) !important;
+  animation: pulse 1s infinite;
+}
+
+/* =========================
+   RESPONSIVO
+   ========================= */
+@media (max-width: 1280px){
+  .barra-inferior{ grid-template-columns: 1fr; }
+  .total{ order: 2; }
+}
